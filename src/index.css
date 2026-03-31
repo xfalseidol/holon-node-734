@@ -1,0 +1,69 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+
+@theme {
+  --font-mono: 'JetBrains Mono', "Courier New", Courier, monospace;
+}
+
+body {
+  background-color: #050505;
+  color: #33ff00;
+  font-family: var(--font-mono);
+  margin: 0;
+  overflow: hidden;
+}
+
+.scanlines {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0),
+    rgba(255,255,255,0) 50%,
+    rgba(0,0,0,0.2) 50%,
+    rgba(0,0,0,0.2)
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.crt-flicker {
+  animation: flicker 0.15s infinite;
+  pointer-events: none;
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  background: rgba(51, 255, 0, 0.02);
+  z-index: 49;
+}
+
+@keyframes flicker {
+  0% { opacity: 0.95; }
+  50% { opacity: 1; }
+  100% { opacity: 0.95; }
+}
+
+.glow-text {
+  text-shadow: 0 0 4px rgba(51, 255, 0, 0.6);
+}
+
+.glow-text-red {
+  color: #ff0033;
+  text-shadow: 0 0 4px rgba(255, 0, 51, 0.6);
+}
+
+.glow-text-system {
+  color: #f27d26;
+  text-shadow: 0 0 4px rgba(242, 125, 38, 0.6);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+  border-left: 1px solid #33ff00;
+}
+::-webkit-scrollbar-thumb {
+  background: #33ff00;
+}
